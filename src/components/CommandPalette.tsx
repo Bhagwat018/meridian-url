@@ -70,6 +70,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick command palette"
       style={{
         position: 'fixed',
         inset: 0,

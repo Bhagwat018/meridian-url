@@ -209,12 +209,14 @@ export const UrlCard: React.FC<UrlCardProps> = ({
           )}
           <button
             onClick={() => onCopy(item.url, item.title)}
+            aria-label={`Copy ${item.title} URL`}
             title="Copy URL"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '5px',
-              padding: '6px 10px',
+              minHeight: '38px',
+              padding: '7px 12px',
               borderRadius: '8px',
               fontSize: '12px',
               fontWeight: 500,
@@ -228,11 +230,13 @@ export const UrlCard: React.FC<UrlCardProps> = ({
           </button>
           <button
             onClick={() => onLaunch(item)}
+            aria-label={`Launch ${item.title}`}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '5px',
-              padding: '6px 12px',
+              minHeight: '38px',
+              padding: '7px 14px',
               borderRadius: '8px',
               fontSize: '12px',
               fontWeight: 600,

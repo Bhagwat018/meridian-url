@@ -166,18 +166,7 @@ export function App() {
           borderBottom: '1px solid var(--border-subtle)',
         }}
       >
-        <div
-          style={{
-            maxWidth: '1240px',
-            margin: '0 auto',
-            padding: '14px 24px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '16px',
-            flexWrap: 'wrap',
-          }}
-        >
+        <div className="header-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
@@ -197,7 +186,7 @@ export function App() {
               <h1 style={{ fontSize: '17px', fontWeight: 700, letterSpacing: '-0.02em' }}>
                 URLHub Command
               </h1>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+              <p className="hide-on-mobile" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                 Unified launchpad for your apps, packages &amp; platforms
               </p>
             </div>
@@ -206,10 +195,12 @@ export function App() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <button
               onClick={() => setIsPaletteOpen(true)}
+              aria-label="Open quick command palette"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
+                minHeight: '40px',
                 padding: '8px 12px',
                 borderRadius: '9px',
                 backgroundColor: 'var(--bg-card)',
@@ -218,9 +209,10 @@ export function App() {
                 color: 'var(--text-secondary)',
               }}
             >
-              <Command size={14} />
-              <span>Quick Command</span>
+              <Command size={15} />
+              <span className="hide-on-mobile">Quick Command</span>
               <kbd
+                className="hide-on-mobile"
                 style={{
                   fontSize: '11px',
                   padding: '2px 6px',
@@ -235,11 +227,13 @@ export function App() {
 
             <button
               onClick={handleExport}
+              aria-label="Export URLs as JSON"
               title="Export JSON"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
+                minHeight: '40px',
                 padding: '8px 12px',
                 borderRadius: '9px',
                 backgroundColor: 'var(--bg-card)',
@@ -248,16 +242,18 @@ export function App() {
                 color: 'var(--text-secondary)',
               }}
             >
-              <Download size={14} />
-              Export
+              <Download size={15} />
+              <span className="hide-on-mobile">Export</span>
             </button>
 
             <button
               onClick={() => setIsAddOpen(true)}
+              aria-label="Add new URL"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
+                minHeight: '40px',
                 padding: '8px 14px',
                 borderRadius: '9px',
                 backgroundColor: '#6366f1',
@@ -266,24 +262,17 @@ export function App() {
                 color: '#fff',
               }}
             >
-              <Plus size={15} />
-              Add URL
+              <Plus size={16} />
+              <span>Add</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main style={{ maxWidth: '1240px', margin: '0 auto', padding: '24px' }}>
+      <main className="main-container">
         {/* Stats Bar */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: '12px',
-            marginBottom: '24px',
-          }}
-        >
+        <div className="stats-grid">
           {[
             { label: 'Total Projects', value: urls.length, accent: '#6366f1' },
             { label: 'Pinned', value: pinnedCount, accent: '#10b981' },
@@ -409,15 +398,20 @@ export function App() {
           </div>
 
           {/* Category Pills */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div className="category-scroll" role="tablist" aria-label="Filter by category">
             {CATEGORIES.map((cat) => {
               const active = activeCategory === cat;
               return (
                 <button
                   key={cat}
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => setActiveCategory(cat)}
                   style={{
-                    padding: '6px 14px',
+                    padding: '8px 14px',
+                    minHeight: '38px',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                     borderRadius: '999px',
                     fontSize: '13px',
                     fontWeight: active ? 600 : 500,
@@ -454,14 +448,7 @@ export function App() {
             </p>
           </div>
         ) : (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns:
-                viewMode === 'grid' ? 'repeat(auto-fill, minmax(320px, 1fr))' : '1fr',
-              gap: '16px',
-            }}
-          >
+          <div className={viewMode === 'grid' ? 'cards-grid' : 'cards-list'}>
             {filteredUrls.map((item) => (
               <UrlCard
                 key={item.id}

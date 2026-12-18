@@ -72,6 +72,9 @@ export const AddUrlModal: React.FC<AddUrlModalProps> = ({ isOpen, onClose, onAdd
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Add new URL"
       style={{
         position: 'fixed',
         inset: 0,
